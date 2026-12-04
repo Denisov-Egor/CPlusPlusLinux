@@ -3,7 +3,7 @@
 #include <string>
 
 class Shape {
- public:
+public:
   virtual ~Shape() = default;
 
   virtual double calculateArea() const = 0;
@@ -11,55 +11,43 @@ class Shape {
 };
 
 class Circle : public Shape {
- public:
+private:
+  double radius_;
+
+public:
   explicit Circle(double radius) : radius_(radius) {}
 
   double calculateArea() const override {
     return std::numbers::pi * radius_ * radius_;
   }
 
-  std::string getName() const override {
-    return "Круг";
-  }
-
- private:
-  double radius_;
+  std::string getName() const override { return "Круг"; }
 };
 
 class Rectangle : public Shape {
- public:
-  Rectangle(double width, double height)
-      : width_(width), height_(height) {}
-
-  double calculateArea() const override {
-    return width_ * height_;
-  }
-
-  std::string getName() const override {
-    return "Прямоугольник";
-  }
-
- private:
+private:
   double width_;
   double height_;
+
+public:
+  Rectangle(double width, double height) : width_(width), height_(height) {}
+
+  double calculateArea() const override { return width_ * height_; }
+
+  std::string getName() const override { return "Прямоугольник"; }
 };
 
 class Triangle : public Shape {
- public:
-  Triangle(double base, double height)
-      : base_(base), height_(height) {}
-
-  double calculateArea() const override {
-    return base_ * height_ / 2.0;
-  }
-
-  std::string getName() const override {
-    return "Треугольник";
-  }
-
- private:
+private:
   double base_;
   double height_;
+
+public:
+  Triangle(double base, double height) : base_(base), height_(height) {}
+
+  double calculateArea() const override { return base_ * height_ / 2.0; }
+
+  std::string getName() const override { return "Треугольник"; }
 };
 
 void runApplication() {
@@ -72,7 +60,7 @@ void runApplication() {
             << "Выберите фигуру: ";
   std::cin >> choice;
 
-  Shape* shape = nullptr;
+  Shape *shape = nullptr;
 
   if (choice == 1) {
     double radius;
